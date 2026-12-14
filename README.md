@@ -23,6 +23,8 @@ Plan → Fly manually → Verify evidence → Capture gaps → Export → Proces
 
 The [DJI Mini 3 automation roadmap](docs/dji-mini-3-automation.md) describes an Android SDK companion, simulation, staged hardware verification and supervised flight release gates. The offline disturbance lab compares baseline feedback and INDI-inspired incremental correction. No aircraft commands are implemented; the current manual-flight safety boundary remains in force until hardware acceptance and review.
 
+See the [cross-repository integration audit](docs/cross-repository-integration-audit.md) before implementing further flight, GIS, capture or reconstruction features.
+
 ## v0.1 Foundation
 
 The first implementation establishes:
