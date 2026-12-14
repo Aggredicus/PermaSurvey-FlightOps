@@ -128,10 +128,14 @@ def inventory(folder, project, site, targets):
         )
     if len(set(coords)) < 3:
         raise ValueError("Insufficient distinct GPS positions")
-    distance, _ = cKDTree(coords).query([xy for _, xy in targets])
+    distance, nearest = cKDTree(coords).query([xy for _, xy in targets])
     gaps = [targets[i][0] for i, v in enumerate(distance) if v > 5]
     return files, {
         "images": records,
+        "matches": [
+            {"id": target[0], "distanceM": float(delta), "image": int(photo)}
+            for target, delta, photo in zip(targets, distance, nearest)
+        ],
         "targetsWithoutPhotoWithin5m": gaps,
         "note": "Proximity only. Does not confirm pitch, timing, overlap or usable coverage.",
     }
@@ -262,7 +266,9 @@ def convert_cloud(path, dest, poly, writer, limit=500000):
     return info
 
 
-def process(packet, photos, output, studio=None, check=False, existing=None):
+def process(
+    packet, photos, output, studio=None, check=False, existing=None, coverage_only=False
+):
     p, poly, project, site, targets = read_packet(packet)
     files, report = inventory(photos, project, site, targets)
     print(
@@ -274,7 +280,7 @@ def process(packet, photos, output, studio=None, check=False, existing=None):
             ", ".join(report["targetsWithoutPhotoWithin5m"]) or "none",
         )
         return report
-    writer = studio_writer(studio) if studio else None
+    writer = studio_writer(studio) if studio and not coverage_only else None
     output.mkdir(parents=True, exist_ok=False)
     write(output / "survey.json", p)
     write(output / "evidence.json", report)
@@ -290,6 +296,27 @@ def process(packet, photos, output, studio=None, check=False, existing=None):
         if c["id"] in missing
     ]
     write(output / "gaps.geojson", {"type": "FeatureCollection", "features": features})
+    # Do not put filenames or absolute media paths in the viewer report.
+    planned = [
+        (strip.get("pitch"), c["lonLat"])
+        for strip in p["strips"]
+        for c in strip["captures"]
+    ]
+    write(
+        output / "coverage.json",
+        {
+            "schema": "permasurvey.coverage/1",
+            "surveyId": p.get("surveyId", "example"),
+            "imageCount": len(files),
+            "targets": [
+                {**match, "pitch": pitch, "lonLat": location}
+                for match, (pitch, location) in zip(report["matches"], planned)
+            ],
+        },
+    )
+    if coverage_only:
+        print("Photo GPS review saved. Open coverage.json in FlightOps.")
+        return report
     job = existing or output / "site"
     if existing is None:
         images = job / "images"
@@ -384,5 +411,10 @@ if __name__ == "__main__":
         "--existing",
         type=Path,
         help="Reuse a completed ODM dataset instead of running Docker",
+    )
+    parser.add_argument(
+        "--coverage-only",
+        action="store_true",
+        help="Write the GPS coverage report without Docker, image copies or 3D processing",
     )
     process(**vars(parser.parse_args()))

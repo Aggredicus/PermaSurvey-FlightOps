@@ -38,3 +38,45 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  mobile:
+    name: Android field and read-only bench builds
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && npm run build
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - run: gradle -p android :app:assembleFieldDebug :app:assembleDjiDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FlightOps-Field-Preview
+          path: android/app/build/outputs/apk/field/debug/app-field-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  processor:
+    name: Local processor fixtures
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tools/requirements.txt
+      - run: python -m unittest discover -s tools -v

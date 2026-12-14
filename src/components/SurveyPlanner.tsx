@@ -1,3 +1,5 @@
+import { FlightDesk, diagram } from './FlightDesk';
+import { restoreSurvey } from '../domain/rehearsal';
 import { PilotReviewPanel } from './PilotReviewPanel';
 import { aboveLaunch, type recordDecision } from '../domain/pilotReview';
 import { useMemo, useRef, useState } from 'react';
@@ -16,16 +18,6 @@ import type { ExportArtifact, SurveyProject } from '../domain/types';
 import './survey.css';
 
 type Plan = ReturnType<typeof planSurvey>;
-function diagram(points: XY[]) {
-  const xs = points.map((p) => p[0]),
-    ys = points.map((p) => p[1]);
-  const x = Math.min(...xs),
-    y = Math.min(...ys);
-  const w = Math.max(...xs) - x,
-    h = Math.max(...ys) - y,
-    scale = Math.min(550 / w, 325 / h);
-  return ([u, v]: XY): XY => [320 + (u - x - w / 2) * scale, 200 - (v - y - h / 2) * scale];
-}
 function Preview({ plan }: { plan: Plan }) {
   const [layer, setLayer] = useState('both');
   const [index, select] = useState(0);
@@ -203,6 +195,8 @@ export function SurveyPlanner({ project, onChange, onExport }: Props) {
   const d = project.survey ?? example;
   const [drawing, setDraw] = useState(false),
     [message, setMessage] = useState('');
+  const [revision, resetReview] = useState(0);
+  const packetFile = useRef<HTMLInputElement>(null);
   const file = useRef<HTMLInputElement>(null);
   const result = useMemo(() => {
     try {
@@ -310,6 +304,30 @@ export function SurveyPlanner({ project, onChange, onExport }: Props) {
               }
             }}
           />
+          <input
+            hidden
+            type="file"
+            ref={packetFile}
+            accept=".json"
+            onChange={async (e) => {
+              const f = e.target.files?.[0];
+              e.target.value = '';
+              if (!f) return;
+              try {
+                if (f.size > 5000000) throw new Error('Choose a packet under 5 MB.');
+                const restored = restoreSurvey(await f.text());
+                onChange(restored);
+                resetReview((v) => v + 1);
+                setDraw(false);
+                setMessage('Survey restored. Prior pilot decisions do not transfer.');
+              } catch (err) {
+                setMessage('Current plan unchanged. ' + (err as Error).message);
+              }
+            }}
+          />
+          <button className="secondary-button" onClick={() => packetFile.current?.click()}>
+            Open survey
+          </button>
           <button className="primary-button" onClick={() => file.current?.click()}>
             Import GeoJSON
           </button>
@@ -468,6 +486,7 @@ export function SurveyPlanner({ project, onChange, onExport }: Props) {
               )}
             </div>
           </div>
+          {p && <FlightDesk key={JSON.stringify([d, revision])} d={d} p={p} />}
           <p className="safety-note">
             <b>Preview only · Pilot flies manually.</b> No safe altitude is certified. Verify terrain,
             obstacles, airspace, visual contact and permission independently. Strips omit connecting paths.
@@ -475,7 +494,7 @@ export function SurveyPlanner({ project, onChange, onExport }: Props) {
           </p>
           {p && (
             <PilotReviewPanel
-              key={JSON.stringify([d, project.project_id, project.site])}
+              key={JSON.stringify([d, project.project_id, project.site, revision])}
               draft={d}
               onSave={(decision) => save(true, decision)}
             />

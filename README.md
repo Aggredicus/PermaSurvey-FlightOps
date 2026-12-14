@@ -1,5 +1,9 @@
 # PermaSurvey FlightOps
 
+**[Android builds, rehearsal and field testing](docs/field-and-bench.md)** · [Survey workflow](docs/polygon-survey.md) · [Development roadmap](docs/ROADMAP.md)
+
+Rehearse a survey without a drone, test how the planner responds to interruptions, and check original JPEG locations on site. The offline Android app runs the same planner as the browser. A separate read-only DJI bench build adds telemetry logging, an optional camera preview and temporary directional thumbnails. Neither app commands an aircraft.
+
 **[Try the polygon survey planner and desktop reconstruction workflow](docs/polygon-survey.md)**
 
 Draw or import a GPS boundary, compare capture directions and preview straight-down and angled photo passes. After a manual flight, use original geotagged JPEGs to request an OpenDroneMap orthomosaic, surface model and textured mesh. An optional local Capture Studio adapter converts the same colored point cloud to an initialized Gaussian scene. Full field validation is pending.
@@ -8,14 +12,14 @@ PermaSurvey FlightOps is a mobile-first, local-first field operations dashboard 
 
 **Pilot review** includes an adjustable 33 m high-ground example, separate survey and return height checks, an eight-direction observation log, and a pilot decision export. A review records human judgment. The aircraft remains disconnected.
 
-The initial product direction is intentionally safety-first:
+The field workflow keeps these limits.
 
 - one drone
 - one human operator
 - manual flight workflows only
 - no autonomous flight control
 - no swarm behavior
-- no direct drone SDK control in the initial version
+- optional read-only DJI bench connection, separate from flight operations
 
 The core goal is to help a designer leave every site with complete, organized, WebODM-ready evidence.
 

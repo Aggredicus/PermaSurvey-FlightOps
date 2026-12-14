@@ -102,6 +102,16 @@ class Fixture(unittest.TestCase):
         self.assertEqual(report["targetsWithoutPhotoWithin5m"], ["2"])
         self.assertFalse(self.out.exists())
 
+    def test_coverage_without_docker(self):
+        with patch("process_survey.subprocess.run") as docker:
+            process(self.file, self.photos, self.out, coverage_only=True)
+            docker.assert_not_called()
+        coverage = json.loads((self.out / "coverage.json").read_text())
+        self.assertEqual(coverage["imageCount"], 3)
+        self.assertGreater(coverage["targets"][1]["distanceM"], 5)
+        self.assertFalse((self.out / "site").exists())
+        self.assertNotIn(".jpg", json.dumps(coverage))
+
     def test_reject_invalid(self):
         self.packet["executable"] = True
         write(self.file, self.packet)

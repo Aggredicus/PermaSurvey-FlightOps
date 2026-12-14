@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application' version '8.9.2'
+}
+
+def sdkKey = providers.gradleProperty('DJI_APP_KEY').orElse(providers.environmentVariable('DJI_APP_KEY')).orElse('').get()
+android {
+    namespace 'works.permaculture.flightops'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'works.permaculture.flightops'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.4-preview'
+    }
+    flavorDimensions += 'connection'
+    productFlavors {
+        field {
+            dimension 'connection'
+            applicationIdSuffix '.field'
+        }
+        dji {
+            dimension 'connection'
+            manifestPlaceholders = [DJI_KEY: sdkKey ?: 'unconfigured']
+            ndk { abiFilters 'arm64-v8a' }
+        }
+    }
+    packaging {
+        jniLibs {
+            keepDebugSymbols += ['**/*.so']
+            useLegacyPackaging = true
+            pickFirsts += ['**/libc++_shared.so']
+        }
+        resources.excludes += ['META-INF/DEPENDENCIES','META-INF/LICENSE*','META-INF/NOTICE*']
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.assets.srcDirs = ['../../dist','src/main/assets']
+}
+
+tasks.register('checkPlanner') {
+    doLast {
+        if (!file('../../dist/index.html').exists()) throw new GradleException('Run npm run build in the repository root first.')
+    }
+}
+preBuild.dependsOn checkPlanner
+dependencies {
+    djiImplementation 'com.dji:dji-sdk-v5-aircraft:5.21.0'
+    djiCompileOnly 'com.dji:dji-sdk-v5-aircraft-provided:5.21.0'
+    djiRuntimeOnly 'com.dji:dji-sdk-v5-networkImp:5.21.0'
+}

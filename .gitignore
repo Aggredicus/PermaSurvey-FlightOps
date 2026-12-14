@@ -10,3 +10,10 @@ coverage/
 __pycache__/
 .venv/
 private-surveys/
+android/.gradle/
+android/**/build/
+android/local.properties
+android/.idea/
+*.jks
+*.keystore
+*.apk
