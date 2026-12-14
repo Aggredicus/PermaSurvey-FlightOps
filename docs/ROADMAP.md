@@ -20,12 +20,12 @@ Status is evidence-based, not a percent estimate. Version numbers and ordering a
 | --- | --- | --- | --- |
 | v0.1 | Manual field operations foundation | — | Implemented on main |
 | v0.2 | Offline disturbance lab, reproducible QA and architecture | v0.1 | Initial work in PR #9 |
-| v0.3 | Validated geospatial project and mission preview | v0.2 | Planned |
-| v0.4 | Read-only Mini 3 Android connection and telemetry | v0.2, shared contract from v0.3 | Planned |
-| v0.5 | Calibrated simulation, replay and fault injection | v0.3; v0.4 logs for calibration | Planned |
+| v0.3 | Validated geospatial project and mission preview | v0.2 | [Polygon preview implemented](polygon-survey.md). Exclusions, registered terrain and migrations pending. |
+| v0.4 | Read-only Mini 3 Android connection and telemetry | v0.2, shared contract from v0.3 | [Android builds and bench adapter](field-and-bench.md) implemented. Hardware validation pending. |
+| v0.5 | Calibrated simulation, replay and fault injection | v0.3; v0.4 logs for calibration | Rehearsal, interruption tests and observation replay implemented. Physical calibration pending. |
 | v0.6 | Reviewed, pilot-supervised survey execution | v0.3–0.5; S1–S4 gates | Planned, hardware-gated |
 | v0.7 | Adaptive disturbance research and quality evaluation | v0.5; v0.6 for authorized comparison trials | Planned |
-| v0.8 | WebODM and Capture Studio evidence pipeline | v0.3 contract; original media, licenses | Planned; can start with manual surveys |
+| v0.8 | WebODM and Capture Studio evidence pipeline | v0.3 contract; original media, licenses | [Local ODM and optional Capture Studio adapter](polygon-survey.md). Real imagery validation pending |
 | v0.9 | Terrain Explorer and landscape design integration | v0.8; verified registration | Planned |
 | v1.0 | Production field release and support | all required gates | Target, not scheduled |
 

@@ -14,6 +14,10 @@ export function makeExportArtifact(input: {
 }
 
 export function downloadTextFile(artifact: ExportArtifact): void {
+  if (window.FlightOpsDevice) {
+    window.FlightOpsDevice.save(artifact.filename, artifact.content);
+    return;
+  }
   const blob = new Blob([artifact.content], { type: artifact.mime_type });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');

@@ -1,6 +1,6 @@
 # DJI Mini 3 supervised automated surveying — development proposal
 
-Status: user-requested next product direction; current shipped manual-only boundary remains until a reviewed release passes hardware acceptance. This branch does not communicate with or command an aircraft.
+Status: user-requested next product direction; current shipped manual-only boundary remains until a reviewed release passes hardware acceptance. The separate [Android bench variant](field-and-bench.md) implements read-only SDK registration, telemetry and camera display. Physical operation remains unverified. No aircraft commands are present.
 
 ## Hardware/API compatibility
 - DJI Mini 3 (not Mini 3 Pro), DJI RC-N1, supported 64-bit Android device, USB connection. Confirm exact controller, Android version, firmware and SDK registration before integration.
