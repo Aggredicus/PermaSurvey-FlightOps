@@ -1,5 +1,7 @@
 # PermaSurvey FlightOps
 
+**[Open the PermaSurvey FlightOps browser demo](https://aggredicus.github.io/PermaSurvey-FlightOps/)** — survey planning and rehearsal only; no aircraft control. Hosting requires GitHub Pages to be enabled with GitHub Actions as the source and a successful Browser demo deployment.
+
 **[Android builds, rehearsal and field testing](docs/field-and-bench.md)** · [Survey workflow](docs/polygon-survey.md) · [Development roadmap](docs/ROADMAP.md)
 
 Rehearse a survey without a drone, test how the planner responds to interruptions, and check original JPEG locations on site. The offline Android app runs the same planner as the browser. A separate read-only DJI bench build adds telemetry logging, an optional camera preview and temporary directional thumbnails. Neither app commands an aircraft.
