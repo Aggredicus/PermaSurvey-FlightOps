@@ -1,3 +1,4 @@
+import { SurveyPlanner } from './components/SurveyPlanner';
 import { useEffect, useMemo, useState } from 'react';
 import { DisturbanceLab } from './components/DisturbanceLab';
 import { SiteCommandCenter } from './components/SiteCommandCenter';
@@ -152,15 +153,14 @@ export default function App() {
   return (
     <main className="app-shell">
       <header className="hero">
-        <p className="eyebrow">PermaSurvey FlightOps v0.1</p>
-        <h1>Drone survey field intelligence for rapid permaculture design.</h1>
-        <p>
-          Plan manual flights, verify field evidence, and export a WebODM-ready packet without
-          adding autonomous drone control or swarm behavior.
-        </p>
+        <p className="eyebrow">PermaSurvey FlightOps · Field workspace</p>
+        <h1>From boundary to 3D</h1>
+        <p>Plan photo coverage, fly manually and turn geotagged images into a map and model.</p>
       </header>
 
-      <DisturbanceLab />
+      <SurveyPlanner project={project} onChange={survey=>setProject(prev=>({
+        ...prev,survey,updated_at:new Date().toISOString(),
+      }))} onExport={handleExportGenerated} />
 
       <SiteCommandCenter project={project} onResetDemo={handleResetDemo} />
 
@@ -187,6 +187,7 @@ export default function App() {
       />
 
       <EvidenceQA project={project} onEvidenceStatusChange={handleEvidenceStatus} />
+      <DisturbanceLab />
     </main>
   );
 }

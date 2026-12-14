@@ -1,6 +1,8 @@
 # PermaSurvey FlightOps
 
-**Drone survey field intelligence for rapid permaculture design.**
+**[Try the polygon survey planner and desktop reconstruction workflow](docs/polygon-survey.md)**
+
+Draw or import a GPS boundary, compare capture directions and preview straight-down and angled photo passes. After a manual flight, use original geotagged JPEGs to request an OpenDroneMap orthomosaic, surface model and textured mesh. An optional local Capture Studio adapter converts the same colored point cloud to an initialized Gaussian scene. Full field validation is pending.
 
 PermaSurvey FlightOps is a mobile-first, local-first field operations dashboard for organizing drone-assisted permaculture site surveys.
 

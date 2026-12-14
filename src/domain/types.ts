@@ -160,6 +160,7 @@ export interface WebODMHandoffManifest {
 }
 
 export interface SurveyProject {
+  survey?: import('./survey').SurveyDraft;
   project_id: string;
   version: string;
   created_at: string;

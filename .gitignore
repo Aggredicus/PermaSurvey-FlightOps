@@ -6,3 +6,7 @@ coverage/
 .DS_Store
 *.log
 .vite/
+
+__pycache__/
+.venv/
+private-surveys/
