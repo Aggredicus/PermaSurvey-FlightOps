@@ -20,6 +20,16 @@ The camera estimate uses [DJI Mini 3 specifications](https://www.dji.com/mini-3/
 
 Export **survey.json**. This file carries an explicit non-executable flag, boundary, survey identity, settings, warnings and photo target IDs. It can be exported even with warnings for planning and postflight analysis. It cannot be uploaded as a waypoint mission.
 
+### Pilot review and the 33 m option
+
+Enter the maximum terrain rise and drop relative to takeoff, including the return path. **Try 33 m** sets an illustrative height of 33 m above the highest ground you entered. You can type another value. For example, 5 m of rise means 38 m above launch. If a tree on that rise is 30 m tall, only 3 m remains before uncertainty. A 15 m example margin would fail. Changing terrain rise later keeps the launch-relative height fixed. No live altitude or terrain sensing is connected.
+
+Open **Pilot review** after defining a real survey area. Check the launch area, clearance along all paths, site constraints, and a separate DJI Fly return height. Include all return routes in the conservative terrain and obstacle bounds. Both entered heights must fit the same limits. This simplified comparison cannot predict actual RTH behavior. Confirm the Home Point, link-loss settings and alternate landing options with the aircraft. DJI Fly has separate controls for Auto Takeoff, Auto Landing and Return to Home. Straight-line RTH may stay at a higher current altitude, and the Mini 3 can hover within 20 m of home. See the [DJI Mini 3 manual, sections on Return to Home, Vision Systems and Auto Takeoff/Landing](https://dl.djicdn.com/downloads/DJI_Mini_3/UM/20240125/DJI_Mini_3_User_Manual_EN_v1.2.pdf).
+
+Record eight overlapping directional observations independently. A forward camera sweep from one position can miss wires, branches and terrain-hidden obstacles. A launch corridor must be assessed before any climb. The planner does not rotate the drone, process camera imagery, detect obstacles or verify visual contact.
+
+**Hold & export** preserves concerns. **Approve plan & export** requires a valid non-example plan, the checks, eight reviewed sectors and pilot identification. Both save a non-executable packet with a time-stamped, self-reported decision. Conditions can change. Reassess before use. Editing the plan or reloading resets the review. Previous downloads remain historical records. The regular survey.json export omits the decision and stays available for postflight work. The desktop processor accepts either packet as its first argument. It has no flight-control function.
+
 ## 3. Prepare a local workstation
 
 Use Python 3.11 or 3.12 and Docker with Linux containers. From the FlightOps directory, create a virtual environment and activate it. On Windows PowerShell use `.venv\\Scripts\\Activate.ps1` and on Linux use `source .venv/bin/activate` after creating it.

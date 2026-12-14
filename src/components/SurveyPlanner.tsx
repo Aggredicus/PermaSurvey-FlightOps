@@ -1,3 +1,5 @@
+import { PilotReviewPanel } from './PilotReviewPanel';
+import { aboveLaunch, type recordDecision } from '../domain/pilotReview';
 import { useMemo, useRef, useState } from 'react';
 import {
   chooseBearing,
@@ -232,14 +234,18 @@ export function SurveyPlanner({ project, onChange, onExport }: Props) {
       setMessage('Boundary unchanged. ' + (e as Error).message);
     }
   }
-  function save(packet: boolean) {
+  function save(packet: boolean, pilotReview?: ReturnType<typeof recordDecision>) {
     const a = makeExportArtifact({
-      id: packet ? 'survey-packet' : 'survey-area',
-      label: packet ? 'Survey packet' : 'Area',
-      filename: packet ? 'survey.json' : 'boundary.geojson',
+      id: pilotReview ? 'survey-' + pilotReview.decision : packet ? 'survey-packet' : 'survey-area',
+      label: pilotReview ? 'Pilot review · ' + pilotReview.decision : packet ? 'Survey packet' : 'Area',
+      filename: pilotReview
+        ? 'survey-' + pilotReview.decision + '.json'
+        : packet
+          ? 'survey.json'
+          : 'boundary.geojson',
       mime_type: packet ? 'application/json' : 'application/geo+json',
       content: JSON.stringify(
-        packet ? surveyPacket(d, project.project_id, project.site.site_id) : d.boundary,
+        packet ? { ...surveyPacket(d, project.project_id, project.site.site_id), pilotReview } : d.boundary,
         null,
         2,
       ),
@@ -364,6 +370,43 @@ export function SurveyPlanner({ project, onChange, onExport }: Props) {
             </div>
             <div>
               <h3>Mini 3 · 12 MP JPEG</h3>
+              <div className="height-preview">
+                <label>
+                  Above highest ground (m)
+                  <input
+                    type="number"
+                    min={5}
+                    max={120}
+                    step="any"
+                    value={
+                      Number.isFinite(d.height) && Number.isFinite(d.rise)
+                        ? Number((d.height - d.rise).toFixed(6))
+                        : ''
+                    }
+                    onChange={(e) => onChange({ ...d, height: aboveLaunch(e.target.valueAsNumber, d.rise) })}
+                  />
+                </label>
+                <button
+                  type="button"
+                  className="secondary-button"
+                  disabled={!Number.isFinite(d.rise) || d.rise < 0 || d.rise > 87}
+                  onClick={() => onChange({ ...d, height: aboveLaunch(33, d.rise) })}
+                >
+                  Try 33 m
+                </button>
+                <small>
+                  Uses your terrain rise. Changing the rise keeps the launch-relative height fixed. No terrain
+                  following.
+                </small>
+                {p && (
+                  <b>
+                    Estimated {+p.minAGL.toFixed(2)}–{+p.maxAGL.toFixed(2)} m above ground
+                    {d.obstacle !== null && (
+                      <> · {+(p.minAGL - d.obstacle).toFixed(2)} m minimum modeled obstacle clearance</>
+                    )}
+                  </b>
+                )}
+              </div>
               <div className="settings">
                 {field('height', 'Above launch (m)', 5, 120)}
                 {field('speed', 'Speed (m/s)', 0.1, 15)}
@@ -430,9 +473,16 @@ export function SurveyPlanner({ project, onChange, onExport }: Props) {
             obstacles, airspace, visual contact and permission independently. Strips omit connecting paths.
             Photos can extend beyond the boundary. Check privacy and coverage gaps.
           </p>
+          {p && (
+            <PilotReviewPanel
+              key={JSON.stringify([d, project.project_id, project.site])}
+              draft={d}
+              onSave={(decision) => save(true, decision)}
+            />
+          )}
           <div className="survey-top">
             <div>
-              <p className="eyebrow">02 / After capture</p>
+              <p className="eyebrow">03 / After capture</p>
               <b>Orthophoto · Surface model · Gaussian scene</b>
             </div>
             <div className="button-row">
@@ -440,7 +490,7 @@ export function SurveyPlanner({ project, onChange, onExport }: Props) {
                 Boundary
               </button>
               <button className="primary-button" disabled={!p} onClick={() => save(true)}>
-                Export survey.json
+                Export survey.json (unreviewed)
               </button>
             </div>
           </div>

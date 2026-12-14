@@ -6,6 +6,8 @@ Draw or import a GPS boundary, compare capture directions and preview straight-d
 
 PermaSurvey FlightOps is a mobile-first, local-first field operations dashboard for organizing drone-assisted permaculture site surveys.
 
+**Pilot review** includes an adjustable 33 m high-ground example, separate survey and return height checks, an eight-direction observation log, and a pilot decision export. A review records human judgment. The aircraft remains disconnected.
+
 The initial product direction is intentionally safety-first:
 
 - one drone
