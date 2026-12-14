@@ -18,7 +18,7 @@ export type SurveyDraft = {
   cross: boolean;
 };
 export const example: SurveyDraft = {
-  source: 'Illustration',
+  source: 'Synthetic illustration (not a real survey site)',
   height: 45,
   rise: 0,
   drop: 0,
@@ -34,14 +34,13 @@ export const example: SurveyDraft = {
     type: 'Polygon',
     coordinates: [
       [
-        [-85.675, 42.96],
-        [-85.6746, 42.96135],
-        [-85.67255, 42.96155],
-        [-85.67205, 42.9609],
-        [-85.67255, 42.9602],
-        [-85.67325, 42.9602],
-        [-85.6734, 42.95975],
-        [-85.675, 42.96],
+        [-140, 43],
+        [-140, 43.0012],
+        [-139.9978, 43.0012],
+        [-139.9978, 43.0006],
+        [-139.9985, 43.0006],
+        [-139.9985, 43],
+        [-140, 43],
       ],
     ],
   },

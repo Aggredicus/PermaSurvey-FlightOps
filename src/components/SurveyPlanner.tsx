@@ -525,7 +525,7 @@ export function SurveyPlanner({ project, onChange, onExport }: Props) {
               ../Gaussian-Splat-Capture-Studio
             </code>
             <p>
-              <a href="https://github.com/Aggredicus/PermaSurvey-FlightOps/blob/feature/polygon-reconstruction/docs/polygon-survey.md">
+              <a href="https://github.com/Aggredicus/PermaSurvey-FlightOps/blob/main/docs/polygon-survey.md">
                 Setup and quality checks
               </a>
             </p>

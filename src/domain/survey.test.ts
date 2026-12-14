@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { distance, example, frame, parseBoundary, planSurvey, surveyPacket } from './survey';
 import type { XY } from './survey';
 
-const origin = frame([-85, 43]);
+const origin = frame([-140, 43]);
 const u: XY[] = [
   [0, 0],
   [200, 0],

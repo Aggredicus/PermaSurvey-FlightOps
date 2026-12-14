@@ -1,6 +1,6 @@
 # PermaSurvey FlightOps
 
-**[Open the PermaSurvey FlightOps browser demo](https://aggredicus.github.io/PermaSurvey-FlightOps/)** — survey planning and rehearsal only; no aircraft control. Hosting requires GitHub Pages to be enabled with GitHub Actions as the source and a successful Browser demo deployment.
+**[Open the PermaSurvey FlightOps browser demo](https://aggredicus.github.io/PermaSurvey-FlightOps/)** — survey planning and rehearsal only; no aircraft control. The public demo is for synthetic examples only; it does not persist projects. Use the offline field app or a dedicated private local installation for real surveys.
 
 **[Android builds, rehearsal and field testing](docs/field-and-bench.md)** · [Survey workflow](docs/polygon-survey.md) · [Development roadmap](docs/ROADMAP.md)
 
@@ -139,3 +139,9 @@ Reproducible CI hardening is tracked in Issue #4:
 ```text
 https://github.com/Aggredicus/PermaSurvey-FlightOps/issues/4
 ```
+
+## Privacy and security
+
+The bundled project and geometry are synthetic training fixtures, not client records or a real survey. Do not commit actual names, site descriptions, GPS boundaries, photos, telemetry, credentials, exports, or reconstruction products. Keep real survey data outside the checkout. The GitHub Pages demo uses in-memory project state because Pages projects under one account share an origin; do not use it for confidential work. Export only non-sensitive examples before refreshing. Previously stored browser data is not automatically erased: after backing up anything you need, clear FlightOps site data on the old browser origin. The offline Android app retains local project storage. Exported project files and original photographs may contain sensitive data; handle them as private records.
+
+Report security or privacy issues privately to the repository maintainer; do not include sensitive values in public issues or pull requests. Removing files from the latest version does not remove them from past commits, artifacts, forks or downloads.

@@ -53,7 +53,7 @@ const sample = {
   utcMs: 1800000000000,
   linked: true,
   generation: 1,
-  values: { lon: -85.675, lat: 42.96 },
+  values: { lon: example.boundary.coordinates[0][0][0], lat: example.boundary.coordinates[0][0][1] },
   ageMs: { lon: 0, lat: 0 },
 };
 const log = {

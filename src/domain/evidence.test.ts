@@ -14,13 +14,13 @@ describe('evidence helpers', () => {
   it('updates a requirement status', () => {
     const updated = updateRequirementStatus(
       sampleProject,
-      'zone_garage_slope_runoff',
+      'zone_slope_runoff',
       'req_slope_erosion',
       'complete',
     );
 
     const requirement = updated.zones
-      .find((zone) => zone.zone_id === 'zone_garage_slope_runoff')
+      .find((zone) => zone.zone_id === 'zone_slope_runoff')
       ?.required_evidence.find((item) => item.requirement_id === 'req_slope_erosion');
 
     expect(requirement?.status).toBe('complete');
