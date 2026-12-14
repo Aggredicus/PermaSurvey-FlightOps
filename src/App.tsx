@@ -13,7 +13,7 @@ import { toggleChecklistItem, updateMissionStatus } from './domain/missions';
 import type { EvidenceRequirementDraft, ZoneDraft } from './domain/zones';
 import { addDesignZone, addEvidenceRequirement, updateDesignZone, updateEvidenceRequirement } from './domain/zones';
 import type { EvidenceStatus, ExportArtifact, MissionStatus, Site, SurveyProject } from './domain/types';
-import { loadProject, resetProject, saveProject } from './storage/projectStorage';
+import { isHostedDemo, loadProject, resetProject, saveProject } from './storage/projectStorage';
 
 export default function App() {
   const [project, setProject] = useState<SurveyProject>(() => loadProject());
@@ -156,6 +156,7 @@ export default function App() {
         <p className="eyebrow">PermaSurvey FlightOps · Field workspace</p>
         <h1>From boundary to 3D</h1>
         <p>Plan photo coverage, fly manually and turn geotagged images into a map and model.</p>
+        {isHostedDemo() && <p role="note">Public demo: synthetic data only. Do not enter client details, actual site coordinates or private photos. Changes are not saved in browser storage; export non-sensitive examples before reloading. Use the offline field app for real work.</p>}
       </header>
 
       <SurveyPlanner project={project} onChange={survey=>setProject(prev=>({
