@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { DisturbanceLab } from './components/DisturbanceLab';
 import { SiteCommandCenter } from './components/SiteCommandCenter';
 import { SiteSetupForm } from './components/SiteSetupForm';
 import { ZonePlanner } from './components/ZonePlanner';
@@ -158,6 +159,8 @@ export default function App() {
           adding autonomous drone control or swarm behavior.
         </p>
       </header>
+
+      <DisturbanceLab />
 
       <SiteCommandCenter project={project} onResetDemo={handleResetDemo} />
 
