@@ -61,14 +61,14 @@ class Fixture(unittest.TestCase):
                 1: "N",
                 2: (rat(43), rat(0), rat(i, 2)),
                 3: "W",
-                4: (rat(85), rat(0), rat(0)),
+                4: (rat(140), rat(0), rat(0)),
             }
             Image.new("RGB", (32, 32), (i * 30, 50, 80)).save(
                 self.photos / f"{i}.jpg", exif=exif
             )
 
     def make_job(self):
-        crs = CRS.from_epsg(32616)
+        crs = CRS.from_epsg(32607)
         x, y = Transformer.from_crs(4326, crs, always_xy=True).transform(-140, 43)
         for path in (ORTHO, DSM):
             dest = self.job / path
@@ -134,7 +134,7 @@ class Fixture(unittest.TestCase):
             self.assertTrue(run.call_args.kwargs["check"])
             self.assertEqual(len(list((self.job / "images").iterdir())), 3)
             with rasterio.open(self.out / "orthophoto.tif") as ds:
-                self.assertEqual(ds.crs.to_epsg(), 32616)
+                self.assertEqual(ds.crs.to_epsg(), 32607)
                 self.assertTrue(ds.read(1, masked=True).mask.any())
 
     @unittest.skipUnless(
