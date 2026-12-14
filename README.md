@@ -19,6 +19,10 @@ The core goal is to help a designer leave every site with complete, organized, W
 Plan → Fly manually → Verify evidence → Capture gaps → Export → Process → Design
 ```
 
+## Next direction: supervised DJI Mini 3 automated surveying
+
+The [DJI Mini 3 automation roadmap](docs/dji-mini-3-automation.md) describes an Android SDK companion, simulation, staged hardware verification and supervised flight release gates. The offline disturbance lab compares baseline feedback and INDI-inspired incremental correction. No aircraft commands are implemented; the current manual-flight safety boundary remains in force until hardware acceptance and review.
+
 ## v0.1 Foundation
 
 The first implementation establishes:
